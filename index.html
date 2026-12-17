@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học Liệu Số Toán 8 - Bài 17: Tính Chất Đường Phân Giác Của Tam Giác</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --secondary: #1d4ed8;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --success: #15803d;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 44px; }
+
+    header {
+      background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #0284c7 100%);
+      color: #fff;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    header h1 { font-size: 1.58rem; margin-bottom: 4px; }
+    header p { font-size: 0.94rem; opacity: 0.93; }
+
+    .container { max-width: 1160px; margin: 20px auto; padding: 0 16px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    @media (max-width: 860px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .tabs { grid-template-columns: 1fr; } }
+
+    .tab-btn {
+      padding: 11px 12px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(15,118,110,0.3); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .lab-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+    @media (max-width: 900px) { .lab-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.12rem;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+    }
+
+    .canvas-wrap {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: grab;
+      touch-action: none;
+    }
+    canvas:active { cursor: grabbing; }
+
+    .hint-bar {
+      background: #f0fdfa;
+      color: #115e59;
+      font-size: 0.87rem;
+      padding: 8px 12px;
+      border-top: 1px solid #99f6e4;
+      font-weight: 500;
+    }
+
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.9rem; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: center; }
+    th { background: #f0fdfa; color: #115e59; font-weight: 700; }
+    .highlight-ok { background: #dcfce7; color: #166534; font-weight: 700; }
+
+    .note-box {
+      background: #fefce8;
+      border-left: 4px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.91rem;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+    .btn-outline:hover { background: var(--primary-light); }
+
+    .control-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .control-box label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    .input-inline { padding: 8px 12px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 0.94rem; width: 140px; }
+
+    .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.91rem; display: none; }
+    .feedback.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .proof-table td { text-align: left; padding: 10px; }
+    .proof-select { width: 100%; padding: 7px 8px; border: 1.5px solid #94a3b8; border-radius: 6px; font-size: 0.9rem; }
+
+    .ai-case { border: 1px solid #cbd5e1; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #f8fafc; }
+    .ai-solution { background: #fff; border: 1px dashed #94a3b8; padding: 12px; border-radius: 8px; margin: 10px 0; }
+    .step-option { display: block; padding: 8px 12px; margin: 6px 0; border-radius: 6px; border: 1px solid #e2e8f0; cursor: pointer; }
+    .step-option:hover { background: #f0fdfa; }
+
+    .section-tag {
+      display: inline-block;
+      background: #115e59;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin: 14px 0 8px;
+    }
+    .quiz-item { border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
+    .quiz-opts label { display: block; margin: 4px 0; cursor: pointer; }
+    .tf-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 10px; background: #f8fafc; border-radius: 6px; margin: 6px 0; flex-wrap: wrap; }
+    .score-banner { background: #f0fdfa; border: 1.5px solid #5eead4; color: #115e59; padding: 16px; border-radius: 10px; margin-top: 16px; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">HỌC LIỆU SỐ TOÁN 8 • CHƯƠNG IV • BÀI 17: TÍNH CHẤT ĐƯỜNG PHÂN GIÁC CỦA TAM GIÁC</div>
+  <h1>Hệ Thống Học Liệu Tương Tác 4 Trạm – Bài 17</h1>
+  <p>Khám phá trực quan tia phân giác trong &amp; ngoài • Tư duy song song • Ứng dụng thực tế &amp; Luyện tập 3 phần</p>
+</header>
+
+<div class="container">
+  <div class="tabs">
+    <button type="button" class="tab-btn active" onclick="switchTab('tab1', this)">🔬 Trạm 1: Thí nghiệm trực quan</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab2', this)">🧠 Trạm 2: Tư duy &amp; Thực tế</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab3', this)">🕵️ Trạm 3: Bắt lỗi AI</button>
+    <button type="button" class="tab-btn" onclick="switchTab('tab4', this)">📝 Trạm 4: Luyện tập 3 phần</button>
+  </div>
+
+  <!-- ================= TRẠM 1 ================= -->
+  <div id="tab1" class="tab-panel active">
+    <div class="lab-grid">
+      <div class="card">
+        <h2>Mô hình tương tác $\triangle ABC$ với đường phân giác $AD$</h2>
+        <div class="canvas-wrap">
+          <canvas id="bisectorCanvas" width="560" height="400"></canvas>
+          <div class="hint-bar">
+            💡 Mẹo thao tác: <b>Nhấn giữ và kéo 3 đỉnh A, B, C</b> để quan sát tia phân giác $AD$ chia cạnh đối diện $BC$ theo đúng tỉ số hai cạnh kề!
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bảng kiểm chứng tỉ số đường phân giác</h2>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px;">
+          <button type="button" class="btn btn-outline" onclick="setPreset('scalene')">Tam giác thường</button>
+          <button type="button" class="btn btn-outline" onclick="setPreset('iso')">Tam giác cân tại A</button>
+          <button type="button" class="btn btn-outline" onclick="setPreset('right')">Tam giác vuông tại A</button>
+          <button type="button" class="btn btn-outline" onclick="toggleExternal()" id="btnExt">Hiện phân giác ngoài (Mở rộng)</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>$AB$ (cm)</th>
+              <th>$AC$ (cm)</th>
+              <th>$DB$ (cm)</th>
+              <th>$DC$ (cm)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td id="valAB">0</td>
+              <td id="valAC">0</td>
+              <td id="valDB">0</td>
+              <td id="valDC">0</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Cặp tỉ số kiểm chứng</th>
+              <th>Giá trị tính được</th>
+              <th>Kết luận</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Tỉ số hai cạnh kề $\dfrac{AB}{AC}$</b></td>
+              <td id="ratioSides" class="highlight-ok">0.00</td>
+              <td rowspan="2" class="highlight-ok">$\dfrac{DB}{DC} = \dfrac{AB}{AC}$</td>
+            </tr>
+            <tr>
+              <td><b>Tỉ số hai đoạn đáy $\dfrac{DB}{DC}$</b></td>
+              <td id="ratioBase" class="highlight-ok">0.00</td>
+            </tr>
+            <tr>
+              <td><b>Hai góc $\widehat{BAD}$ và $\widehat{DAC}$</b></td>
+              <td id="valAngles">0° = 0°</td>
+              <td class="highlight-ok">$AD$ là phân giác góc $A$</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box">
+          <b>Định lí:</b> Trong tam giác, đường phân giác của một góc chia cạnh đối diện thành hai đoạn thẳng tỉ lệ với hai cạnh kề hai đoạn ấy ($\dfrac{DB}{DC} = \dfrac{AB}{AC}$).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TRẠM 2 ================= -->
+  <div id="tab2" class="tab-panel">
+    <div class="card">
+      <h2>Phần A: Phiếu tư duy song song (Chống ảo giác hiểu bài)</h2>
+      <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 10px;">
+        Cho $\triangle ABC$, $AD$ là đường phân giác của góc $A$ ($D \in BC$). Qua $B$ kẻ đường thẳng song song với $AC$, cắt tia $AD$ tại $E$. Hãy chọn <b>căn cứ giải thích đúng</b> cho từng bước chứng minh:
+      </p>
+      <table class="proof-table">
+        <thead>
+          <tr>
+            <th style="width: 48%;">Bước suy luận toán học</th>
+            <th style="width: 52%;">Căn cứ / Lí do giải thích</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Bước 1:</b> Vì $BE \parallel AC$ nên $\widehat{BEA} = \widehat{EAC}$ (mà $\widehat{BAE} = \widehat{EAC}$ vì $AD$ là phân giác).</td>
+            <td>
+              <select id="proof1" class="proof-select">
+                <option value="">-- Chọn lí do bằng nhau --</option>
+                <option value="slt">Hai góc so le trong bằng nhau</option>
+                <option value="dv">Hai góc đồng vị bằng nhau</option>
+                <option value="dd">Hai góc đối đỉnh bằng nhau</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><b>Bước 2:</b> Từ Bước 1 suy ra $\widehat{BAE} = \widehat{BEA}$, do đó $\triangle ABE$ là tam giác cân tại $B$, suy ra $BE = AB$.</td>
+            <td>
+              <select id="proof2" class="proof-select">
+                <option value="">-- Chọn tính chất tam giác cân --</option>
+                <option value="can">Tam giác có hai góc bằng nhau là tam giác cân</option>
+                <option value="vuong">Tam giác có một góc vuông</option>
+                <option value="deu">Tam giác có ba cạnh bằng nhau</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><b>Bước 3:</b> Vì $BE \parallel AC$, áp dụng hệ quả định lí Thalès trong $\triangle ADC$ ta có $\dfrac{DB}{DC} = \dfrac{BE}{AC}$.</td>
+            <td>
+              <select id="proof3" class="proof-select">
+                <option value="">-- Chọn định lí áp dụng --</option>
+                <option value="thales">Hệ quả của định lí Thalès</option>
+                <option value="pytago">Định lí Pythagore</option>
+                <option value="dtb">Tính chất đường trung bình</option>
+              </select>
+            </td>
+          </tr>
+          <tr>
+            <td><b>Bước 4:</b> Thay $BE = AB$ (từ Bước 2) vào tỉ lệ thức ở Bước 3, ta được $\dfrac{DB}{DC} = \dfrac{AB}{AC}$.</td>
+            <td>
+              <select id="proof4" class="proof-select">
+                <option value="">-- Chọn kết luận hoàn chỉnh --</option>
+                <option value="ok">Định lí đường phân giác của tam giác được chứng minh</option>
+                <option value="no">Chưa đủ dữ kiện kết luận</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="btn btn-primary" onclick="checkParallelProof()">Kiểm tra phiếu tư duy</button>
+      <div id="proofFeedback" class="feedback"></div>
+    </div>
+
+    <div class="card">
+      <h2>Phần B: Bài toán thực tế – Chia ranh giới mảnh đất tam giác</h2>
+      <p style="font-size: 0.93rem; color: var(--muted); margin-bottom: 10px;">
+        Một mảnh đất hình tam giác $ABC$ có hai cạnh bên $AB = 12\text{ m}$ và $AC = 18\text{ m}$, cạnh mặt tiền $BC = 20\text{ m}$. Người ta làm hàng rào $AD$ là đường phân giác góc $A$ chia mặt tiền $BC$ thành hai đoạn $DB$ và $DC$.
+      </p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <span><b>Nhập độ dài đoạn $DB$ (mét):</b></span>
+        <input type="number" step="0.1" id="dbAns" class="input-inline" placeholder="VD: 8" />
+        <span><b>Nhập độ dài đoạn $DC$ (mét):</b></span>
+        <input type="number" step="0.1" id="dcAns" class="input-inline" placeholder="VD: 12" />
+        <button type="button" class="btn btn-primary" onclick="checkFieldProblem()">Kiểm tra kết quả</button>
+      </div>
+      <div id="fieldFeedback" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- ================= TRẠM 3 ================= -->
+  <div id="tab3" class="tab-panel">
+    <div class="card">
+      <h2>Thử thách "Bắt lỗi lập luận của Trợ lý AI"</h2>
+      <div class="ai-case">
+        <h3>Tình huống 1: Viết ngược thứ tự cặp cạnh tỉ lệ</h3>
+        <div class="ai-solution">
+          <p><i>Giả thiết: Cho $\triangle ABC$, $AD$ là đường phân giác trong góc $A$ ($D \in BC$). Biết $AB = 6\text{ cm}$, $AC = 9\text{ cm}$, $DB = 4\text{ cm}$. Tính $DC$.</i></p>
+          <label class="step-option"><input type="radio" name="ai1" value="1"> Bước 1: Vì $AD$ là đường phân giác của $\triangle ABC$ nên theo định lí đường phân giác ta có $\dfrac{DB}{DC} = \dfrac{AC}{AB}$.</label>
+          <label class="step-option"><input type="radio" name="ai1" value="2"> Bước 2: Thay số vào ta có $\dfrac{4}{DC} = \dfrac{9}{6}$.</label>
+          <label class="step-option"><input type="radio" name="ai1" value="3"> Bước 3: Suy ra $DC = \dfrac{4 \cdot 6}{9} \approx 2,67\text{ cm}$.</label>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="checkAICase(1, '1', 'Chính xác! Bước 1 viết ngược tỉ số: đoạn DB kề với cạnh AB nên phải là DB/DC = AB/AC (kết quả đúng là DC = 6 cm).')">Kiểm tra bắt lỗi</button>
+        <div id="aiFeedback1" class="feedback"></div>
+      </div>
+
+      <div class="ai-case">
+        <h3>Tình huống 2: Ngộ nhận đường phân giác luôn đi qua trung điểm cạnh đối diện</h3>
+        <div class="ai-solution">
+          <p><i>Giả thiết: Cho $\triangle ABC$ có $AB = 5\text{ cm}, AC = 8\text{ cm}, BC = 10\text{ cm}$. Kẻ đường phân giác $AD$ ($D \in BC$).</i></p>
+          <label class="step-option"><input type="radio" name="ai2" value="1"> Bước 1: Theo tính chất đường phân giác ta có $\dfrac{DB}{DC} = \dfrac{AB}{AC} = \dfrac{5}{8}$.</label>
+          <label class="step-option"><input type="radio" name="ai2" value="2"> Bước 2: Vì $AD$ là đường phân giác của tam giác nên $D$ là trung điểm của cạnh $BC$, suy ra $DB = DC = 5\text{ cm}$.</label>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="checkAICase(2, '2', 'Chính xác! Bước 2 sai: đường phân giác chỉ trùng với đường trung tuyến khi tam giác ABC cân tại A (AB = AC).')">Kiểm tra bắt lỗi</button>
+        <div id="aiFeedback2" class="feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TRẠM 4 ================= -->
+  <div id="tab4" class="tab-panel">
+    <div class="card">
+      <h2>Đề kiểm tra đánh giá năng lực – Bài 17 (Chuẩn cấu trúc 3 phần • Thang 10 điểm)</h2>
+
+      <div class="section-tag">PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)</div>
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 1 (1,0 điểm): Cho $\triangle ABC$ có $AD$ là đường phân giác của góc $A$ ($D \in BC$). Khẳng định nào sau đây ĐÚNG?</div>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q1" value="A"> A. $\dfrac{DB}{DC} = \dfrac{AB}{AC}$</label>
+          <label><input type="radio" name="q1" value="B"> B. $\dfrac{DB}{DC} = \dfrac{AC}{AB}$</label>
+          <label><input type="radio" name="q1" value="C"> C. $\dfrac{DB}{AB} = \dfrac{AC}{DC}$</label>
+          <label><input type="radio" name="q1" value="D"> D. $DB = DC$</label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 2 (1,0 điểm): Cho $\triangle ABC$, phân giác $AD$ ($D \in BC$). Biết $AB = 4\text{ cm}$, $AC = 6\text{ cm}$, $DB = 2\text{ cm}$. Độ dài đoạn $DC$ bằng:</div>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q2" value="A"> A. $1,33\text{ cm}$</label>
+          <label><input type="radio" name="q2" value="B"> B. $3\text{ cm}$</label>
+          <label><input type="radio" name="q2" value="C"> C. $4\text{ cm}$</label>
+          <label><input type="radio" name="q2" value="D"> D. $5\text{ cm}$</label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 3 (1,0 điểm): Cho $\triangle MNP$, phân giác $MD$ ($D \in NP$). Biết $MN = 10\text{ cm}$, $MP = 15\text{ cm}$. Tỉ số $\dfrac{DN}{DP}$ bằng:</div>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q3" value="A"> A. $\dfrac{3}{2}$</label>
+          <label><input type="radio" name="q3" value="B"> B. $\dfrac{2}{3}$</label>
+          <label><input type="radio" name="q3" value="C"> C. $\dfrac{2}{5}$</label>
+          <label><input type="radio" name="q3" value="D"> D. $\dfrac{3}{5}$</label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 4 (1,0 điểm): Cho $\triangle ABC$ cân tại $A$, $AD$ là đường phân giác ($D \in BC$). Biết $BC = 12\text{ cm}$, độ dài $DB$ bằng:</div>
+        <div class="quiz-opts">
+          <label><input type="radio" name="q4" value="A"> A. $4\text{ cm}$</label>
+          <label><input type="radio" name="q4" value="B"> B. $6\text{ cm}$</label>
+          <label><input type="radio" name="q4" value="C"> C. $8\text{ cm}$</label>
+          <label><input type="radio" name="q4" value="D"> D. $12\text{ cm}$</label>
+        </div>
+      </div>
+
+      <div class="section-tag">PHẦN II. Câu trắc nghiệm Đúng / Sai (4,0 điểm)</div>
+      <div class="tf-row"><span><b>Ý a (1,0 điểm):</b> Định lí đường phân giác chỉ đúng với tam giác nhọn.</span><div><label style="margin-right:12px;"><input type="radio" name="tf1" value="D"> Đúng</label><label><input type="radio" name="tf1" value="S"> Sai</label></div></div>
+      <div class="tf-row"><span><b>Ý b (1,0 điểm):</b> Nếu $AB &lt; AC$ và $AD$ là phân giác góc $A$ thì $DB &lt; DC$.</span><div><label style="margin-right:12px;"><input type="radio" name="tf2" value="D"> Đúng</label><label><input type="radio" name="tf2" value="S"> Sai</label></div></div>
+      <div class="tf-row"><span><b>Ý c (1,0 điểm):</b> Đường phân giác $AD$ của tam giác $ABC$ luôn có $\dfrac{DB}{AB} = \dfrac{DC}{AC}$.</span><div><label style="margin-right:12px;"><input type="radio" name="tf3" value="D"> Đúng</label><label><input type="radio" name="tf3" value="S"> Sai</label></div></div>
+      <div class="tf-row"><span><b>Ý d (1,0 điểm):</b> Tính chất $\dfrac{EB}{EC} = \dfrac{AB}{AC}$ vẫn đúng đối với đường phân giác ngoài $AE$ của góc $A$ ($AB \ne AC$).</span><div><label style="margin-right:12px;"><input type="radio" name="tf4" value="D"> Đúng</label><label><input type="radio" name="tf4" value="S"> Sai</label></div></div>
+
+      <div class="section-tag">PHẦN III. Câu trắc nghiệm Trả lời ngắn (2,0 điểm)</div>
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 5 (1,0 điểm): Cho $\triangle ABC$ có $AB = 9\text{ cm}, AC = 12\text{ cm}, BC = 14\text{ cm}$. Kẻ đường phân giác $AD$ ($D \in BC$). Tính độ dài đoạn thẳng $DB$ (đơn vị: cm).</div>
+        <input type="number" step="0.1" id="sa1Input" class="input-inline" placeholder="Nhập số..." />
+      </div>
+      <div class="quiz-item">
+        <div style="font-weight:600; margin-bottom:6px;">Câu 6 (1,0 điểm): Cho $\triangle ABC$ vuông tại $A$ có $AB = 6\text{ cm}, AC = 8\text{ cm}$, đường phân giác $AD$ ($D \in BC$). Tính độ dài đoạn $DC$ (làm tròn đến 1 chữ số thập phân, đơn vị: cm).</div>
+        <input type="number" step="0.1" id="sa2Input" class="input-inline" placeholder="VD: 5.7" />
+      </div>
+
+      <button type="button" class="btn btn-primary" style="margin-top: 16px;" onclick="gradeFullTest()">Nộp bài &amp; Xem chấm điểm chi tiết</button>
+      <div id="quizScoreBanner" class="score-banner"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+<script>
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    if (tabId === 'tab1') drawBisector();
+  }
+
+  /* ================= TRẠM 1: CANVAS ENGINE ================= */
+  var canvas = document.getElementById('bisectorCanvas');
+  var ctx = canvas.getContext('2d');
+  var showExt = false;
+  var draggingKey = null;
+
+  var pts = {
+    A: { x: 220, y: 65 },
+    B: { x: 100, y: 330 },
+    C: { x: 450, y: 330 }
+  };
+
+  function dist(p1, p2) { return Math.hypot(p2.x - p1.x, p2.y - p1.y); }
+
+  function angleDeg(p1, vertex, p2) {
+    var v1 = { x: p1.x - vertex.x, y: p1.y - vertex.y };
+    var v2 = { x: p2.x - vertex.x, y: p2.y - vertex.y };
+    var dot = v1.x * v2.x + v1.y * v2.y;
+    var mag = Math.hypot(v1.x, v1.y) * Math.hypot(v2.x, v2.y);
+    if (mag === 0) return 0;
+    return (Math.acos(Math.max(-1, Math.min(1, dot / mag))) * 180) / Math.PI;
+  }
+
+  function setPreset(type) {
+    if (type === 'scalene') {
+      pts.A = { x: 220, y: 65 }; pts.B = { x: 100, y: 330 }; pts.C = { x: 450, y: 330 };
+    } else if (type === 'iso') {
+      pts.A = { x: 275, y: 65 }; pts.B = { x: 110, y: 330 }; pts.C = { x: 440, y: 330 };
+    } else if (type === 'right') {
+      pts.A = { x: 110, y: 95 }; pts.B = { x: 110, y: 330 }; pts.C = { x: 450, y: 330 };
+    }
+    drawBisector();
+  }
+
+  function toggleExternal() {
+    showExt = !showExt;
+    document.getElementById('btnExt').textContent = showExt ? 'Ẩn phân giác ngoài' : 'Hiện phân giác ngoài (Mở rộng)';
+    drawBisector();
+  }
+
+  function drawPoint(p, label, color, ox, oy, draggable) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, draggable ? 7.5 : 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    if (draggable) {
+      ctx.strokeStyle = 'rgba(220, 38, 38, 0.25)';
+      ctx.lineWidth = 6;
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 15px Segoe UI';
+    ctx.fillText(label, p.x + ox, p.y + oy);
+  }
+
+  function drawBisector() {
+    var A = pts.A, B = pts.B, C = pts.C;
+    var ab = dist(A, B);
+    var ac = dist(A, C);
+    var t = ab / (ab + ac);
+    var D = { x: B.x + (C.x - B.x) * t, y: B.y + (C.y - B.y) * t };
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Grid
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 1;
+    for (var gx = 20; gx < canvas.width; gx += 25) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+    }
+    for (var gy = 20; gy < canvas.height; gy += 25) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+    }
+
+    // Triangle fill
+    ctx.fillStyle = 'rgba(204, 251, 241, 0.45)';
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath(); ctx.fill();
+
+    // Triangle outline
+    ctx.strokeStyle = '#115e59';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.lineTo(C.x, C.y); ctx.closePath(); ctx.stroke();
+
+    // Internal angle bisector AD
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(D.x, D.y); ctx.stroke();
+
+    // Optional external angle bisector AE
+    if (showExt && Math.abs(ab - ac) > 8) {
+      var extT = ab / (ab - ac);
+      var E = { x: B.x + (C.x - B.x) * extT, y: B.y + (C.y - B.y) * extT };
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(E.x, E.y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(B.x, B.y); ctx.lineTo(E.x, E.y); ctx.stroke();
+      ctx.setLineDash([]);
+      if (E.x > 10 && E.x < 550 && E.y > 10 && E.y < 390) {
+        drawPoint(E, 'E', '#1d4ed8', -5, -10, false);
+      }
+    }
+
+    drawPoint(A, 'A', '#dc2626', -6, -12, true);
+    drawPoint(B, 'B', '#dc2626', -18, 18, true);
+    drawPoint(C, 'C', '#dc2626', 10, 18, true);
+    drawPoint(D, 'D', '#d97706', -5, 22, false);
+
+    // Metrics
+    var scale = 35;
+    var db = dist(D, B) / scale;
+    var dc = dist(D, C) / scale;
+    var abCm = ab / scale;
+    var acCm = ac / scale;
+
+    document.getElementById('valAB').textContent = abCm.toFixed(2);
+    document.getElementById('valAC').textContent = acCm.toFixed(2);
+    document.getElementById('valDB').textContent = db.toFixed(2);
+    document.getElementById('valDC').textContent = dc.toFixed(2);
+
+    document.getElementById('ratioSides').textContent = (abCm / acCm).toFixed(2);
+    document.getElementById('ratioBase').textContent = (db / dc).toFixed(2);
+
+    var ang1 = angleDeg(B, A, D);
+    var ang2 = angleDeg(D, A, C);
+    document.getElementById('valAngles').textContent = ang1.toFixed(1) + '° = ' + ang2.toFixed(1) + '°';
+  }
+
+  function getPos(e) {
+    var rect = canvas.getBoundingClientRect();
+    var cx = e.touches ? e.touches[0].clientX : e.clientX;
+    var cy = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: (cx - rect.left) * (canvas.width / rect.width),
+      y: (cy - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function onDown(e) {
+    var pos = getPos(e);
+    ['A', 'B', 'C'].forEach(function(k) {
+      if (dist(pos, pts[k]) < 26) draggingKey = k;
+    });
+  }
+
+  function onMove(e) {
+    if (!draggingKey) return;
+    if (e.cancelable) e.preventDefault();
+    var pos = getPos(e);
+    pts[draggingKey] = {
+      x: Math.max(25, Math.min(535, pos.x)),
+      y: Math.max(25, Math.min(375, pos.y))
+    };
+    drawBisector();
+  }
+
+  canvas.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', function() { draggingKey = null; });
+  canvas.addEventListener('touchstart', onDown);
+  canvas.addEventListener('touchmove', onMove, { passive: false });
+  canvas.addEventListener('touchend', function() { draggingKey = null; });
+
+  /* ================= TRẠM 2 ================= */
+  function checkParallelProof() {
+    var p1 = document.getElementById('proof1').value;
+    var p2 = document.getElementById('proof2').value;
+    var p3 = document.getElementById('proof3').value;
+    var p4 = document.getElementById('proof4').value;
+    var fb = document.getElementById('proofFeedback');
+    if (!p1 || !p2 || !p3 || !p4) {
+      fb.className = 'feedback err';
+      fb.textContent = '⚠️ Em hãy chọn đầy đủ căn cứ cho cả 4 bước chứng minh!';
+      return;
+    }
+    if (p1 === 'slt' && p2 === 'can' && p3 === 'thales' && p4 === 'ok') {
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Chính xác! Em đã nắm vững toàn bộ các bước chứng minh định lí đường phân giác.';
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Có bước chưa khớp. Gợi ý: Bước 1 dùng góc so le trong; Bước 2 dùng tam giác cân; Bước 3 dùng hệ quả Thalès.';
+    }
+  }
+
+  function checkFieldProblem() {
+    var db = parseFloat(document.getElementById('dbAns').value);
+    var dc = parseFloat(document.getElementById('dcAns').value);
+    var fb = document.getElementById('fieldFeedback');
+    if (isNaN(db) || isNaN(dc)) {
+      fb.className = 'feedback err';
+      fb.textContent = '⚠️ Em hãy nhập cả hai giá trị DB và DC!';
+      return;
+    }
+    if (Math.abs(db - 8) <= 0.1 && Math.abs(dc - 12) <= 0.1) {
+      fb.className = 'feedback ok';
+      fb.textContent = '🎉 Chính xác! Vì DB/DC = 12/18 = 2/3 và DB + DC = 20 nên DB = 8 m và DC = 12 m.';
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Chưa đúng. Gợi ý: DB/12 = DC/18 = (DB+DC)/(12+18) = 20/30 = 2/3.';
+    }
+  }
+
+  /* ================= TRẠM 3 & 4 ================= */
+  function checkAICase(caseNum, correctVal, explanation) {
+    var selected = document.querySelector('input[name="ai' + caseNum + '"]:checked');
+    var fb = document.getElementById('aiFeedback' + caseNum);
+    if (!selected) {
+      fb.className = 'feedback err';
+      fb.textContent = '⚠️ Em hãy chọn một bước giải mà em cho là bị sai!';
+      return;
+    }
+    if (selected.value === correctVal) {
+      fb.className = 'feedback ok';
+      fb.textContent = '✅ ' + explanation;
+    } else {
+      fb.className = 'feedback err';
+      fb.textContent = '❌ Bước này đúng. Em hãy kiểm tra kĩ lại bước khác nhé!';
+    }
+  }
+
+  function gradeFullTest() {
+    var score = 0;
+    var q1 = document.querySelector('input[name="q1"]:checked');
+    var q2 = document.querySelector('input[name="q2"]:checked');
+    var q3 = document.querySelector('input[name="q3"]:checked');
+    var q4 = document.querySelector('input[name="q4"]:checked');
+    if (q1 && q1.value === 'A') score += 1;
+    if (q2 && q2.value === 'B') score += 1;
+    if (q3 && q3.value === 'B') score += 1;
+    if (q4 && q4.value === 'B') score += 1;
+
+    var tf1 = document.querySelector('input[name="tf1"]:checked');
+    var tf2 = document.querySelector('input[name="tf2"]:checked');
+    var tf3 = document.querySelector('input[name="tf3"]:checked');
+    var tf4 = document.querySelector('input[name="tf4"]:checked');
+    if (tf1 && tf1.value === 'S') score += 1;
+    if (tf2 && tf2.value === 'D') score += 1;
+    if (tf3 && tf3.value === 'D') score += 1;
+    if (tf4 && tf4.value === 'D') score += 1;
+
+    var sa1 = parseFloat(document.getElementById('sa1Input').value);
+    var sa2 = parseFloat(document.getElementById('sa2Input').value);
+    if (!isNaN(sa1) && Math.abs(sa1 - 6) <= 0.1) score += 1;
+    if (!isNaN(sa2) && Math.abs(sa2 - 5.7) <= 0.1) score += 1;
+
+    var banner = document.getElementById('quizScoreBanner');
+    banner.style.display = 'block';
+    banner.innerHTML = '📊 Tổng điểm bài luyện tập 3 phần: <span style="font-size:1.3rem; color:#15803d;">' + score + '/10 điểm</span><br>' +
+      '<span style="font-weight:400; font-size:0.9rem; color:#1e293b;">Đáp án: Phần I: 1.A, 2.B (3 cm), 3.B (2/3), 4.B (6 cm) | Phần II: S - Đ - Đ - Đ | Phần III: Câu 5: 6 cm; Câu 6: 5,7 cm (BC = 10 cm, DC = 10 × 8 / 14 ≈ 5,7).</span>';
+  }
+
+  drawBisector();
+</script>
+</body>
+</html>
