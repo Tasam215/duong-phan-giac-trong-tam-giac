@@ -143,15 +143,6 @@
     .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-outline:hover { background: var(--primary-light); }
 
-    .control-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 12px;
-      margin: 10px 0;
-    }
-    .control-box label { display: flex; justify-content: space-between; font-weight: 600; font-size: 0.92rem; margin-bottom: 6px; }
-    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
     .input-inline { padding: 8px 12px; border: 1.5px solid #94a3b8; border-radius: 8px; font-size: 0.94rem; width: 140px; }
 
     .feedback { margin-top: 10px; padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.91rem; display: none; }
@@ -495,7 +486,9 @@
     } else if (type === 'iso') {
       pts.A = { x: 275, y: 65 }; pts.B = { x: 110, y: 330 }; pts.C = { x: 440, y: 330 };
     } else if (type === 'right') {
-      pts.A = { x: 110, y: 95 }; pts.B = { x: 110, y: 330 }; pts.C = { x: 450, y: 330 };
+      pts.A = { x: 232, y: 148 }; // Vuông đúng 90° tại A (AB = 6 cm, AC = 8 cm, BC = 10 cm)
+      pts.B = { x: 100, y: 324 };
+      pts.C = { x: 450, y: 324 };
     }
     drawBisector();
   }
